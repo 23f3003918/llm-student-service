@@ -1,0 +1,17 @@
+{
+  "email": "test@example.com",
+  "secret": "mykeythatiscoolaf",
+  "task": "hello-world-test",
+  "round": 2,
+  "nonce": "test-nonce-round2-67890",
+  "brief": "Add a button with id='click-me' that shows an alert saying 'Hello!' when clicked. Keep the existing h1 and blue background.",
+  "checks": [
+    "Page has h1 with id='greeting'",
+    "h1 contains 'Hello World'",
+    "Background is blue",
+    "Button with id='click-me' exists",
+    "Button shows alert on click"
+  ],
+  "evaluation_url": "https://webhook.site/5d714579-2fc3-4cdf-aa4e-871990afbf21",
+  "attachments": []
+}

@@ -1,0 +1,15 @@
+{
+  "email": "test@example.com",
+  "secret": "mykeythatiscoolaf",
+  "task": "hello-world-test",
+  "round": 1,
+  "nonce": "test-nonce-12345",
+  "brief": "Create a simple HTML page that displays 'Hello World' in an h1 tag with id='greeting' and has a blue background",
+  "checks": [
+    "Page has h1 with id='greeting'",
+    "h1 contains 'Hello World'",
+    "Background is blue"
+  ],
+  "evaluation_url": "https://webhook.site/5d714579-2fc3-4cdf-aa4e-871990afbf21",
+  "attachments": []
+}
