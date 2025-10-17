@@ -3,7 +3,7 @@
   "secret": "mykeythatiscoolaf",
   "task": "final-test-app",
   "round": 1,
-  "nonce": "final-test-nonce-003",
+  "nonce": "final-test-nonce-004",
   "brief": "Create a page with a heading 'Test Success' in h1 with id='status' and a green background",
   "checks": [
     "Has h1 with id='status'",

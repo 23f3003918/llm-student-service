@@ -1,0 +1,14 @@
+{
+  "email": "test@example.com",
+  "secret": "mykeythatiscoolaf",
+  "task": "final-test-app",
+  "round": 2,
+  "nonce": "final-test-nonce-006",
+  "brief": "Add a button with id='test-btn' that changes the h1 text to 'Updated!' when clicked. Keep green background.",
+  "checks": [
+    "Has button with id='test-btn'",
+    "Button changes h1 text on click"
+  ],
+  "evaluation_url": "https://webhook.site/5d714579-2fc3-4cdf-aa4e-871990afbf21",
+  "attachments": []
+}
