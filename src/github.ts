@@ -46,19 +46,22 @@ async function createNewRepo(
 ): Promise<GitHubDeployment> {
   const repoName = `${request.task}-${Date.now()}`;
   
-  // Create repository
+  // Create repository with auto_init to create main branch
   const { data: repo } = await octokit.repos.createForAuthenticatedUser({
     name: repoName,
     description: `Task: ${request.task} - Round ${request.round}`,
-    auto_init: false,
+    auto_init: true, // This creates initial commit with README
     private: false
   });
 
   console.log(`Created repo: ${repo.html_url}`);
 
-  // Create files
-  await createFile(GITHUB_USERNAME, repoName, 'index.html', code.html);
-  await createFile(GITHUB_USERNAME, repoName, 'README.md', code.readme);
+  // Wait a moment for repo initialization
+  await new Promise(resolve => setTimeout(resolve, 2000));
+
+  // Create/update files
+  await updateFile(GITHUB_USERNAME, repoName, 'index.html', code.html);
+  await updateFile(GITHUB_USERNAME, repoName, 'README.md', code.readme);
   await createFile(GITHUB_USERNAME, repoName, 'LICENSE', MIT_LICENSE);
 
   // Get the latest commit SHA

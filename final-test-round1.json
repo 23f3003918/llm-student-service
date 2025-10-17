@@ -1,0 +1,15 @@
+{
+  "email": "test@example.com",
+  "secret": "mykeythatiscoolaf",
+  "task": "final-test-app",
+  "round": 1,
+  "nonce": "final-test-nonce-001",
+  "brief": "Create a page with a heading 'Test Success' in h1 with id='status' and a green background",
+  "checks": [
+    "Has h1 with id='status'",
+    "Contains 'Test Success'",
+    "Green background"
+  ],
+  "evaluation_url": "https://webhook.site/5d714579-2fc3-4cdf-aa4e-871990afbf21",
+  "attachments": []
+}
