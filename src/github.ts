@@ -56,12 +56,33 @@ async function createNewRepo(
 
   console.log(`Created repo: ${repo.html_url}`);
 
-  // Wait a moment for repo initialization
-  await new Promise(resolve => setTimeout(resolve, 2000));
+  // Wait for repo initialization
+  await new Promise(resolve => setTimeout(resolve, 3000));
 
-  // Create/update files
-  await updateFile(GITHUB_USERNAME, repoName, 'index.html', code.html);
-  await updateFile(GITHUB_USERNAME, repoName, 'README.md', code.readme);
+  // Delete the auto-generated README to replace it
+  try {
+    const { data: readme } = await octokit.repos.getContent({
+      owner: GITHUB_USERNAME,
+      repo: repoName,
+      path: 'README.md'
+    });
+    
+    if (!Array.isArray(readme) && readme.type === 'file') {
+      await octokit.repos.deleteFile({
+        owner: GITHUB_USERNAME,
+        repo: repoName,
+        path: 'README.md',
+        message: 'Remove auto-generated README',
+        sha: readme.sha
+      });
+    }
+  } catch (e) {
+    // Ignore if README doesn't exist
+  }
+
+  // Create files
+  await createFile(GITHUB_USERNAME, repoName, 'index.html', code.html);
+  await createFile(GITHUB_USERNAME, repoName, 'README.md', code.readme);
   await createFile(GITHUB_USERNAME, repoName, 'LICENSE', MIT_LICENSE);
 
   // Get the latest commit SHA
@@ -73,14 +94,19 @@ async function createNewRepo(
   const commitSha = refs.object.sha;
 
   // Enable GitHub Pages
-  await octokit.repos.createPagesSite({
-    owner: GITHUB_USERNAME,
-    repo: repoName,
-    source: {
-      branch: 'main',
-      path: '/'
-    }
-  });
+  try {
+    await octokit.repos.createPagesSite({
+      owner: GITHUB_USERNAME,
+      repo: repoName,
+      source: {
+        branch: 'main',
+        path: '/'
+      }
+    });
+  } catch (e: any) {
+    // Pages might already be enabled
+    console.log('Pages setup:', e.message);
+  }
 
   const pagesUrl = `https://${GITHUB_USERNAME}.github.io/${repoName}/`;
 
